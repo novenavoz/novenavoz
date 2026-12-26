@@ -95,7 +95,7 @@ function abrir(n,origen){const a=abierto=A[n], total=a.temas.reduce((s,t)=>s+(t.
  <div class="mandos"><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="play ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button></div>
  ${a.zip?`<a href="${esc(a.zip)}" download>Descargar álbum (ZIP)</a>`:''}</div>
  <ol>${a.temas.map((t,k)=>`<li><button data-t="${k}">${k+1}. ${esc(t.titulo)}</button><small>${t.dur?mmss(t.dur):''}</small><a href="${esc(t.url)}" download aria-label="Descargar ${esc(t.titulo)}">⬇</a></li>`).join('')}</ol></div><canvas class="espectro" width="960" height="90" aria-hidden="true"></canvas>`;
- dlg.style.backgroundImage=a.portada?`linear-gradient(#20244ad1,#20244ad1),url("${a.portada}")`:'';
+ dlg.style.backgroundImage=a.portada?`linear-gradient(#20244ae6,#20244ab3),url("${a.portada}")`:'';
  if(a.portada)dlg.querySelector('.vinilo').style.setProperty('--foto',`url("${a.portada}")`);
  dlg.showModal();estado();avance();cancelAnimationFrame(anim);pintar();
  const o=origen.getBoundingClientRect(), d=dlg.getBoundingClientRect();
