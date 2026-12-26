@@ -59,7 +59,8 @@ window.ALBUMS=[
     "esp": "fragments-of-feelings-09-peace-in-every-place",
     "dur": 429
    }
-  ]
+  ],
+  "fondo": "portadas/fragments-of-feelings_fondo.jpeg"
  },
  {
   "titulo": "The Freedom Ride",
