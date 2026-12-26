@@ -474,7 +474,8 @@ window.ALBUMS=[
     "esp": "journey-to-the-unknown-11-partida-y-retorno",
     "dur": 366
    }
-  ]
+  ],
+  "fondo": "portadas/journey-to-the-unknown_fondo.jpeg"
  },
  {
   "titulo": "Unheeded Warnings",
