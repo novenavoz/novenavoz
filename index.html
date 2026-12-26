@@ -67,13 +67,16 @@ h1 span{display:inline-block;animation:sube .8s cubic-bezier(.2,1.6,.4,1) both,b
 .rayo{stroke:#7df9ff;stroke-width:2;filter:drop-shadow(0 0 4px #7df9ff);opacity:0;pointer-events:none}
 .chispa{fill:#fff;filter:drop-shadow(0 0 8px #7df9ff) drop-shadow(0 0 14px #7df9ff);opacity:0}
 dialog{background-size:cover;background-position:center}
+#mini{width:52px;height:52px;border-radius:6px;object-fit:cover}
+#mini[hidden]{display:none}footer{flex-wrap:wrap}.vistas{display:flex;gap:6px;flex-wrap:wrap}
+.anadir{border:1px solid #ffffff33;border-radius:6px;padding:0 9px}li button.anadir{flex:0}
+.todo{display:block;margin:0 0 12px;padding:8px 14px}
 </style></head><body>
 <header><div class="marca"><img src="logo.svg" alt="" class="logo"><h1 aria-label="NovenavoZ" title="Repetir animación"><svg id="titulo" viewBox="-12 -12 672 124" aria-hidden="true"><path transform="translate(0)" d="M0 100V0L50 100V0"/><path transform="translate(68)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(144)" d="M0 40L28 100L56 40"/><path transform="translate(214)" d="M0 70H60A30 30 0 1 0 52 90"/><path transform="translate(292)" d="M0 100V40M0 65C0 32 52 32 52 65V100"/><path transform="translate(362)" d="M60 70A30 30 0 1 0 0 70A30 30 0 1 0 60 70M60 40V100"/><path transform="translate(438)" d="M0 40L28 100L56 40"/><path transform="translate(508)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(588)" d="M0 0H60L0 100H60"/><line class="rayo"/><circle class="chispa" r="7"/></svg></h1></div>
-<p><a href="https://novenavoz.blogspot.com/p/contactar.html">Contactar</a> &nbsp; <a href="https://novenavoz.blogspot.com/p/videos.html">Vídeos</a></p>
-<div class="barra-top"><input id="buscar" type="search" placeholder="Buscar álbum o canción" aria-label="Buscar álbum o canción"><div class="vistas" role="group" aria-label="Vista"><button data-v="covers">Carátulas</button> <button data-v="tarjetas">Tarjetas</button> <button data-v="lista">Lista</button></div></div></header>
+<div class="barra-top"><input id="buscar" type="search" placeholder="Buscar álbum o canción" aria-label="Buscar álbum o canción"><div class="vistas" role="group" aria-label="Vista"><button data-v="covers">Carátulas</button> <button data-v="tarjetas">Tarjetas</button> <button data-v="lista">Lista</button> <button data-mi>♫ Mi lista (<span id="cuenta">0</span>)</button></div></div></header>
 <main><div id="albumes"></div></main>
 <dialog id="ficha"></dialog>
-<footer><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button><div id="ahora">Elige un álbum</div></footer>
+<footer><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button><img id="mini" alt="" hidden><div id="ahora">Elige un álbum</div></footer>
 <audio id="audio"></audio>
 <script src="albums.js"></script>
 <script>
@@ -82,21 +85,28 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const tapa=a=>a.portada?`<img class="portada" src="${esc(a.portada)}" alt="" loading="lazy">`:`<div class="portada">${esc(a.titulo)}</div>`;
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const minutos=a=>{const s=a.temas.reduce((n,t)=>n+(t.dur||0),0);return s?Math.round(s/60)+' min':''};
+const lista={titulo:'Mi lista',temas:[],portada:'',zip:''};
+try{lista.temas=JSON.parse(localStorage.getItem('milista'))||[]}catch{}
+function guardar(){try{localStorage.setItem('milista',JSON.stringify(lista.temas))}catch{}$('#cuenta').textContent=lista.temas.length;}
+function anadir(a,temas){for(const t of temas)if(!lista.temas.some(x=>x.url===t.url))lista.temas.push({...t,album:a.titulo,portada:a.portada});guardar();}
+function quitar(k){lista.temas.splice(k,1);if(cola===lista&&k<=i)i--;guardar();contenido(lista);estado();avance();}
 let cola=null,i=0,abierto=null;
 function rejilla(){const q=$('#buscar').value.toLowerCase();
  $('#albumes').innerHTML=A.map((a,n)=>[a,n]).filter(([a])=>(a.titulo+a.temas.map(t=>t.titulo).join()).toLowerCase().includes(q))
  .map(([a,n])=>`<button class="album" data-a="${n}">${tapa(a)}<span class="info"><b>${esc(a.titulo)}</b><small>${a.anio}, ${a.temas.length} temas</small><small class="extra">${minutos(a)}</small></span></button>`).join('')||'<p>No hay resultados.</p>';}
-function abrir(n,origen){const a=abierto=A[n], total=a.temas.reduce((s,t)=>s+(t.dur||0),0);
+function contenido(a){const mia=a===lista, total=a.temas.reduce((s,t)=>s+(t.dur||0),0);
  dlg.innerHTML=`<button id="cerrar">Cerrar ✕</button><div class="ficha"><div>
  <div class="disco"><div class="vinilo"></div>${tapa(a)}</div>
- <h2>${esc(a.titulo)}</h2><small>Año ${a.anio}<br>${a.temas.length} pistas${total?'<br>Duración: '+Math.round(total/60)+' min':''}<br>Música instrumental</small>
+ <h2>${esc(a.titulo)}</h2><small>${mia?'':'Año '+a.anio+'<br>'}${a.temas.length} pistas${total?'<br>Duración: '+Math.round(total/60)+' min':''}<br>Música instrumental</small>
  <input class="barra" type="range" min="0" max="1000" value="0" aria-label="Posición">
  <div class="tiempo"><span id="t0">0:00</span><span id="t1">0:00</span></div>
  <div class="mandos"><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="play ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button></div>
  ${a.zip?`<a href="${esc(a.zip)}" download>Descargar álbum (ZIP)</a>`:''}</div>
- <ol>${a.temas.map((t,k)=>`<li><button data-t="${k}">${k+1}. ${esc(t.titulo)}</button><small>${t.dur?mmss(t.dur):''}</small><a href="${esc(t.url)}" download aria-label="Descargar ${esc(t.titulo)}">⬇</a></li>`).join('')}</ol></div><canvas class="espectro" width="960" height="90" aria-hidden="true"></canvas>`;
- dlg.style.backgroundImage=a.portada?`linear-gradient(#20244ae6,#20244ab3),url("${a.portada}")`:'';
+ <div>${mia?(a.temas.length?'<button class="anadir todo" data-vaciar>Vaciar lista</button>':'<p>Tu lista está vacía. Abre un álbum y pulsa + junto a una canción.</p>'):'<button class="anadir todo" data-todo>+ Añadir álbum a mi lista</button>'}<ol>${a.temas.map((t,k)=>`<li><button data-t="${k}">${k+1}. ${esc(t.titulo)}${mia?' · '+esc(t.album):''}</button><button class="anadir" data-${mia?'del':'add'}="${k}" aria-label="${mia?'Quitar de':'Añadir a'} mi lista">${mia?'✕':'+'}</button><small>${t.dur?mmss(t.dur):''}</small><a href="${esc(t.url)}" download aria-label="Descargar ${esc(t.titulo)}">⬇</a></li>`).join('')}</ol></div></div><canvas class="espectro" width="960" height="90" aria-hidden="true"></canvas>`;
+ dlg.style.backgroundImage=a.portada?`linear-gradient(#20244ad1,#20244ad1),url("${a.portada}")`:'';
  if(a.portada)dlg.querySelector('.vinilo').style.setProperty('--foto',`url("${a.portada}")`);
+ }
+function abrir(n,origen){const a=abierto=n==='lista'?lista:A[n];contenido(a);
  dlg.showModal();estado();avance();cancelAnimationFrame(anim);pintar();
  const o=origen.getBoundingClientRect(), d=dlg.getBoundingClientRect();
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)dlg.animate([{transform:`translate(${o.x+o.width/2-d.x-d.width/2}px,${o.y+o.height/2-d.y-d.height/2}px) scale(.2)`,opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -127,12 +137,17 @@ function estado(){const suena=!au.paused;
  dlg.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('sonando',cola===abierto&&k===i));}
 function avance(){const bar=dlg.querySelector('.barra');if(!bar)return;const mio=cola===abierto&&au.duration;
  bar.value=mio?au.currentTime/au.duration*1000:0;$('#t0').textContent=mmss(mio?au.currentTime:0);$('#t1').textContent=mmss(mio?au.duration:0);}
-function tocar(a,n){cola=a;i=n;const t=a.temas[n];cargar(t.esp);au.src=t.url;au.play();$('#ahora').textContent=t.titulo+' ('+a.titulo+')';estado();}
+function tocar(a,n){cola=a;i=n;const t=a.temas[n];if(!t)return;cargar(t.esp);au.src=t.url;au.play();$('#ahora').textContent=t.titulo+' ('+(t.album||a.titulo)+')';const f=t.portada||a.portada;$('#mini').hidden=!f;if(f)$('#mini').src=f;estado();}
 const paso=d=>cola&&cola.temas[i+d]&&tocar(cola,i+d);
 function playPausa(){if(abierto&&dlg.open&&cola!==abierto)return tocar(abierto,0);if(cola)au.paused?au.play():au.pause();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.a)libro(+b.dataset.a,b);
  if(b.dataset.t)tocar(abierto,+b.dataset.t);
+ if(b.dataset.add){anadir(abierto,[abierto.temas[b.dataset.add]]);b.textContent='✓';}
+ if('todo' in b.dataset){anadir(abierto,abierto.temas);b.textContent='✓ Álbum añadido';}
+ if(b.dataset.del)quitar(+b.dataset.del);
+ if('vaciar' in b.dataset){lista.temas.length=0;if(cola===lista)i=-1;guardar();contenido(lista);}
+ if('mi' in b.dataset)abrir('lista',b);
  if(b.id==='cerrar')dlg.close();
  const c=b.dataset.c;if(c==='play')playPausa();if(c==='ant')paso(-1);if(c==='sig')paso(1);});
 dlg.addEventListener('close',()=>dlg.classList.remove('abierto','sonar'));
@@ -141,7 +156,7 @@ au.onplay=au.onpause=estado;au.ontimeupdate=au.onloadedmetadata=avance;au.onende
 function vista(v){$('#albumes').className=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('vista',v)}catch{}}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vista(b.dataset.v));
 let v0='covers';try{v0=localStorage.getItem('vista')||v0}catch{}
-$('#buscar').oninput=rejilla;rejilla();vista(v0);
+$('#buscar').oninput=rejilla;rejilla();vista(v0);guardar();
 function laser(){const t=$('#titulo'),ps=[...t.querySelectorAll('path')],rayo=t.querySelector('.rayo'),chispa=t.querySelector('.chispa');
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const L=ps.map(p=>p.getTotalLength()),total=L.reduce((a,b)=>a+b),xs=ps.map(p=>p.transform.baseVal[0].matrix.e),id=laser.id=(laser.id||0)+1;let ini;
