@@ -328,6 +328,80 @@ window.ALBUMS=[
   ]
  },
  {
+  "titulo": "Introspection",
+  "anio": 2019,
+  "portada": "portadas/introspection.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection.zip",
+  "temas": [
+   {
+    "titulo": "Dreams",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-01-dreams.mp3",
+    "esp": "introspection-01-dreams",
+    "dur": 338
+   },
+   {
+    "titulo": "Taking Off",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-02-taking-off.mp3",
+    "esp": "introspection-02-taking-off",
+    "dur": 287
+   },
+   {
+    "titulo": "Distopia",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-03-distopia.mp3",
+    "esp": "introspection-03-distopia",
+    "dur": 378
+   },
+   {
+    "titulo": "Lost In Time",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-04-lost-in-time.mp3",
+    "esp": "introspection-04-lost-in-time",
+    "dur": 358
+   },
+   {
+    "titulo": "Somebody I Could Be",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-05-somebody-i-could-be.mp3",
+    "esp": "introspection-05-somebody-i-could-be",
+    "dur": 336
+   },
+   {
+    "titulo": "Out There",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-06-out-there.mp3",
+    "esp": "introspection-06-out-there",
+    "dur": 356
+   },
+   {
+    "titulo": "Time",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-07-time.mp3",
+    "esp": "introspection-07-time",
+    "dur": 311
+   },
+   {
+    "titulo": "Be Only One",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-08-be-only-one.mp3",
+    "esp": "introspection-08-be-only-one",
+    "dur": 291
+   },
+   {
+    "titulo": "Estrella Polar",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-09-estrella-polar.mp3",
+    "esp": "introspection-09-estrella-polar",
+    "dur": 300
+   },
+   {
+    "titulo": "Open Your Mind",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-10-open-your-mind.mp3",
+    "esp": "introspection-10-open-your-mind",
+    "dur": 298
+   },
+   {
+    "titulo": "El Fin Del Camino",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/introspection/introspection-11-el-fin-del-camino.mp3",
+    "esp": "introspection-11-el-fin-del-camino",
+    "dur": 342
+   }
+  ]
+ },
+ {
   "titulo": "Journey To The Unknown",
   "anio": 2017,
   "portada": "portadas/journey-to-the-unknown.jpg",
