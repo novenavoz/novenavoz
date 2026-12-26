@@ -252,7 +252,8 @@ window.ALBUMS=[
     "esp": "no-fate-10-until-i-close-my-eyes",
     "dur": 338
    }
-  ]
+  ],
+  "fondo": "portadas/no-fate_fondo.jpeg"
  },
  {
   "titulo": "Lunisolar",
