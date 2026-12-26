@@ -482,6 +482,87 @@ window.ALBUMS=[
   "fondo": "portadas/journey-to-the-unknown_fondo.jpeg"
  },
  {
+  "titulo": "A Drop In The Rain",
+  "anio": 2016,
+  "portada": "portadas/a-drop-in-the-rain.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain.zip",
+  "temas": [
+   {
+    "titulo": "The Rain",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-01-the-rain.mp3",
+    "esp": "a-drop-in-the-rain-01-the-rain",
+    "dur": 448
+   },
+   {
+    "titulo": "Silver Lining",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-02-silver-lining.mp3",
+    "esp": "a-drop-in-the-rain-02-silver-lining",
+    "dur": 360
+   },
+   {
+    "titulo": "Alone In The Darkness",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-03-alone-in-the-darkness.mp3",
+    "esp": "a-drop-in-the-rain-03-alone-in-the-darkness",
+    "dur": 452
+   },
+   {
+    "titulo": "Kepler 452b",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-04-kepler-452b.mp3",
+    "esp": "a-drop-in-the-rain-04-kepler-452b",
+    "dur": 403
+   },
+   {
+    "titulo": "Ragnar",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-05-ragnar.mp3",
+    "esp": "a-drop-in-the-rain-05-ragnar",
+    "dur": 412
+   },
+   {
+    "titulo": "Loeanneth",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-06-loeanneth.mp3",
+    "esp": "a-drop-in-the-rain-06-loeanneth",
+    "dur": 361
+   },
+   {
+    "titulo": "The Man From Earth",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-07-the-man-from-earth.mp3",
+    "esp": "a-drop-in-the-rain-07-the-man-from-earth",
+    "dur": 327
+   },
+   {
+    "titulo": "Invencible",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-08-invencible.mp3",
+    "esp": "a-drop-in-the-rain-08-invencible",
+    "dur": 345
+   },
+   {
+    "titulo": "A Un Desconocido",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-09-a-un-desconocido.mp3",
+    "esp": "a-drop-in-the-rain-09-a-un-desconocido",
+    "dur": 359
+   },
+   {
+    "titulo": "Los Niños De Terezin",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-10-los-ninos-de-terezin.mp3",
+    "esp": "a-drop-in-the-rain-10-los-ninos-de-terezin",
+    "dur": 398
+   },
+   {
+    "titulo": "Solo En La Ciudad",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-11-solo-en-la-ciudad.mp3",
+    "esp": "a-drop-in-the-rain-11-solo-en-la-ciudad",
+    "dur": 336
+   },
+   {
+    "titulo": "Dark And Light",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/a-drop-in-the-rain/a-drop-in-the-rain-12-dark-and-light.mp3",
+    "esp": "a-drop-in-the-rain-12-dark-and-light",
+    "dur": 410
+   }
+  ],
+  "fondo": "portadas/a-drop-in-the-rain_fondo.jpeg"
+ },
+ {
   "titulo": "Unheeded Warnings",
   "anio": 2011,
   "portada": "portadas/unheeded-warnings.jpg",
