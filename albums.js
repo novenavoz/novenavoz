@@ -134,5 +134,79 @@ window.ALBUMS=[
     "dur": 347
    }
   ]
+ },
+ {
+  "titulo": "Unheeded Warnings",
+  "anio": 2011,
+  "portada": "portadas/unheeded-warnings.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings.zip",
+  "temas": [
+   {
+    "titulo": "One World One Life",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-01-one-world-one-life.mp3",
+    "esp": "unheeded-warnings-01-one-world-one-life",
+    "dur": 404
+   },
+   {
+    "titulo": "The Promised Land",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-02-the-promised-land.mp3",
+    "esp": "unheeded-warnings-02-the-promised-land",
+    "dur": 330
+   },
+   {
+    "titulo": "Hymn To Her",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-03-hymn-to-her.mp3",
+    "esp": "unheeded-warnings-03-hymn-to-her",
+    "dur": 348
+   },
+   {
+    "titulo": "Let's Save The World",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-04-let-s-save-the-world.mp3",
+    "esp": "unheeded-warnings-04-let-s-save-the-world",
+    "dur": 368
+   },
+   {
+    "titulo": "One And All Can",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-05-one-and-all-can.mp3",
+    "esp": "unheeded-warnings-05-one-and-all-can",
+    "dur": 426
+   },
+   {
+    "titulo": "Last Warning",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-06-last-warning.mp3",
+    "esp": "unheeded-warnings-06-last-warning",
+    "dur": 364
+   },
+   {
+    "titulo": "Looking At The Future",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-07-looking-at-the-future.mp3",
+    "esp": "unheeded-warnings-07-looking-at-the-future",
+    "dur": 396
+   },
+   {
+    "titulo": "Lament",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-08-lament.mp3",
+    "esp": "unheeded-warnings-08-lament",
+    "dur": 356
+   },
+   {
+    "titulo": "1.06",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-09-1-06.mp3",
+    "esp": "unheeded-warnings-09-1-06",
+    "dur": 336
+   },
+   {
+    "titulo": "Bloody September",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-10-bloody-september.mp3",
+    "esp": "unheeded-warnings-10-bloody-september",
+    "dur": 314
+   },
+   {
+    "titulo": "Leaving Home",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/unheeded-warnings/unheeded-warnings-11-leaving-home.mp3",
+    "esp": "unheeded-warnings-11-leaving-home",
+    "dur": 336
+   }
+  ]
  }
 ];
