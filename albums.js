@@ -1,5 +1,67 @@
 window.ALBUMS=[
  {
+  "titulo": "Fragments Of Feelings",
+  "anio": 2026,
+  "portada": "portadas/fragments-of-feelings.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings.zip",
+  "temas": [
+   {
+    "titulo": "Lights And Stars",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-01-lights-and-stars.mp3",
+    "esp": "fragments-of-feelings-01-lights-and-stars",
+    "dur": 316
+   },
+   {
+    "titulo": "Echoes of Fear",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-02-echoes-of-fear.mp3",
+    "esp": "fragments-of-feelings-02-echoes-of-fear",
+    "dur": 341
+   },
+   {
+    "titulo": "Fading Sorrow",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-03-fading-sorrow.mp3",
+    "esp": "fragments-of-feelings-03-fading-sorrow",
+    "dur": 362
+   },
+   {
+    "titulo": "Abyssal Breath",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-04-abyssal-breath.mp3",
+    "esp": "fragments-of-feelings-04-abyssal-breath",
+    "dur": 396
+   },
+   {
+    "titulo": "En Manos de Morfeo",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-05-en-manos-de-morfeo.mp3",
+    "esp": "fragments-of-feelings-05-en-manos-de-morfeo",
+    "dur": 336
+   },
+   {
+    "titulo": "The Shifting Current",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-06-the-shifting-current.mp3",
+    "esp": "fragments-of-feelings-06-the-shifting-current",
+    "dur": 323
+   },
+   {
+    "titulo": "3i Atlas",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-07-3i-atlas.mp3",
+    "esp": "fragments-of-feelings-07-3i-atlas",
+    "dur": 312
+   },
+   {
+    "titulo": "The Ancient Breath",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-08-the-ancient-breath.mp3",
+    "esp": "fragments-of-feelings-08-the-ancient-breath",
+    "dur": 386
+   },
+   {
+    "titulo": "Peace In Every Place",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/fragments-of-feelings/fragments-of-feelings-09-peace-in-every-place.mp3",
+    "esp": "fragments-of-feelings-09-peace-in-every-place",
+    "dur": 429
+   }
+  ]
+ },
+ {
   "titulo": "The Freedom Ride",
   "anio": 2024,
   "portada": "portadas/the-freedom-ride.jpg",
