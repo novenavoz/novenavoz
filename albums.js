@@ -186,6 +186,74 @@ window.ALBUMS=[
   ]
  },
  {
+  "titulo": "No Fate",
+  "anio": 2021,
+  "portada": "portadas/no-fate.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate.zip",
+  "temas": [
+   {
+    "titulo": "Volver A Soñar",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-01-volver-a-sonar.mp3",
+    "esp": "no-fate-01-volver-a-sonar",
+    "dur": 424
+   },
+   {
+    "titulo": "Ave Fenix",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-02-ave-fenix.mp3",
+    "esp": "no-fate-02-ave-fenix",
+    "dur": 398
+   },
+   {
+    "titulo": "Por Ellos",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-03-por-ellos.mp3",
+    "esp": "no-fate-03-por-ellos",
+    "dur": 384
+   },
+   {
+    "titulo": "Niebla",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-04-niebla.mp3",
+    "esp": "no-fate-04-niebla",
+    "dur": 404
+   },
+   {
+    "titulo": "Perseverance",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-05-perseverance.mp3",
+    "esp": "no-fate-05-perseverance",
+    "dur": 406
+   },
+   {
+    "titulo": "Wherever You Are",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-06-wherever-you-are.mp3",
+    "esp": "no-fate-06-wherever-you-are",
+    "dur": 336
+   },
+   {
+    "titulo": "Shadow's Son",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-07-shadow-s-son.mp3",
+    "esp": "no-fate-07-shadow-s-son",
+    "dur": 393
+   },
+   {
+    "titulo": "Pachamama",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-08-pachamama.mp3",
+    "esp": "no-fate-08-pachamama",
+    "dur": 488
+   },
+   {
+    "titulo": "In Perfect Harmony",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-09-in-perfect-harmony.mp3",
+    "esp": "no-fate-09-in-perfect-harmony",
+    "dur": 374
+   },
+   {
+    "titulo": "Until I Close My Eyes",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/no-fate/no-fate-10-until-i-close-my-eyes.mp3",
+    "esp": "no-fate-10-until-i-close-my-eyes",
+    "dur": 338
+   }
+  ]
+ },
+ {
   "titulo": "Lunisolar",
   "anio": 2020,
   "portada": "portadas/lunisolar.jpg",
