@@ -66,10 +66,9 @@ h1 span{display:inline-block;animation:sube .8s cubic-bezier(.2,1.6,.4,1) both,b
 #titulo path:last-of-type{stroke:var(--luz)}
 .rayo{stroke:#7df9ff;stroke-width:2;filter:drop-shadow(0 0 4px #7df9ff);opacity:0;pointer-events:none}
 .chispa{fill:#fff;filter:drop-shadow(0 0 8px #7df9ff) drop-shadow(0 0 14px #7df9ff);opacity:0}
-header>p:first-of-type{max-width:none;font-style:italic;font-size:1.1rem}
+dialog{background-size:cover;background-position:center}
 </style></head><body>
 <header><div class="marca"><img src="logo.svg" alt="" class="logo"><h1 aria-label="NovenavoZ" title="Repetir animación"><svg id="titulo" viewBox="-12 -12 672 124" aria-hidden="true"><path transform="translate(0)" d="M0 100V0L50 100V0"/><path transform="translate(68)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(144)" d="M0 40L28 100L56 40"/><path transform="translate(214)" d="M0 70H60A30 30 0 1 0 52 90"/><path transform="translate(292)" d="M0 100V40M0 65C0 32 52 32 52 65V100"/><path transform="translate(362)" d="M60 70A30 30 0 1 0 0 70A30 30 0 1 0 60 70M60 40V100"/><path transform="translate(438)" d="M0 40L28 100L56 40"/><path transform="translate(508)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(588)" d="M0 0H60L0 100H60"/><line class="rayo"/><circle class="chispa" r="7"/></svg></h1></div>
-<p>Este blog está dedicado a una de mis grandes aficiones, la música. Temas instrumentales creados con ordenador, instrumentos virtuales y guitarras eléctricas y acústicas.</p>
 <p><a href="https://novenavoz.blogspot.com/p/contactar.html">Contactar</a> &nbsp; <a href="https://novenavoz.blogspot.com/p/videos.html">Vídeos</a></p>
 <div class="barra-top"><input id="buscar" type="search" placeholder="Buscar álbum o canción" aria-label="Buscar álbum o canción"><div class="vistas" role="group" aria-label="Vista"><button data-v="covers">Carátulas</button> <button data-v="tarjetas">Tarjetas</button> <button data-v="lista">Lista</button></div></div></header>
 <main><div id="albumes"></div></main>
@@ -96,6 +95,7 @@ function abrir(n,origen){const a=abierto=A[n], total=a.temas.reduce((s,t)=>s+(t.
  <div class="mandos"><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="play ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button></div>
  ${a.zip?`<a href="${esc(a.zip)}" download>Descargar álbum (ZIP)</a>`:''}</div>
  <ol>${a.temas.map((t,k)=>`<li><button data-t="${k}">${k+1}. ${esc(t.titulo)}</button><small>${t.dur?mmss(t.dur):''}</small><a href="${esc(t.url)}" download aria-label="Descargar ${esc(t.titulo)}">⬇</a></li>`).join('')}</ol></div><canvas class="espectro" width="960" height="90" aria-hidden="true"></canvas>`;
+ dlg.style.backgroundImage=a.portada?`linear-gradient(#20244ad1,#20244ad1),url("${a.portada}")`:'';
  if(a.portada)dlg.querySelector('.vinilo').style.setProperty('--foto',`url("${a.portada}")`);
  dlg.showModal();estado();avance();cancelAnimationFrame(anim);pintar();
  const o=origen.getBoundingClientRect(), d=dlg.getBoundingClientRect();
