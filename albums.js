@@ -399,7 +399,8 @@ window.ALBUMS=[
     "esp": "introspection-11-el-fin-del-camino",
     "dur": 342
    }
-  ]
+  ],
+  "fondo": "portadas/introspection_fondo.jpeg"
  },
  {
   "titulo": "Journey To The Unknown",
@@ -547,6 +548,7 @@ window.ALBUMS=[
     "esp": "unheeded-warnings-11-leaving-home",
     "dur": 336
    }
-  ]
+  ],
+  "fondo": "portadas/unheeded-warnings_fondo.jpeg"
  }
 ];
