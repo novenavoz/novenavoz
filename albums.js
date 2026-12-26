@@ -121,7 +121,8 @@ window.ALBUMS=[
     "esp": "the-freedom-ride-09-from-dawn-to-dusk",
     "dur": 353
    }
-  ]
+  ],
+  "fondo": "portadas/the-freedom-ride_fondo.jpeg"
  },
  {
   "titulo": "Neon",
