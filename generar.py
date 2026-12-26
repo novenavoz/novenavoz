@@ -44,8 +44,26 @@ p = argparse.ArgumentParser()
 p.add_argument("musica", type=Path, help="carpeta con los álbumes")
 p.add_argument("--repo", help="usuario/repositorio (sin esto, solo prueba local)")
 p.add_argument("--solo", help="procesar un único álbum (nombre sin el año)")
+p.add_argument("--quitar", help="quitar un álbum de la web (nombre sin el año)")
 args = p.parse_args()
 web = Path(__file__).parent
+
+if args.quitar:
+    fichero = web / "albums.js"
+    lista = json.loads(fichero.read_text(encoding="utf-8")[len("window.ALBUMS="):-1])
+    fuera = [x for x in lista if x["titulo"].lower() == args.quitar.lower()]
+    if not fuera:
+        raise SystemExit(f"Ese álbum no está en la web: {args.quitar}")
+    for x in fuera:
+        if x["portada"]:
+            (web / x["portada"]).unlink(missing_ok=True)
+        for t in x["temas"]:
+            (web / "espectros" / (t["esp"] + ".js")).unlink(missing_ok=True)
+        if args.repo:
+            subprocess.run(["gh", "release", "delete", slug(x["titulo"]), "-R", args.repo, "--yes", "--cleanup-tag"])
+    lista = [x for x in lista if x not in fuera]
+    fichero.write_text("window.ALBUMS=" + json.dumps(lista, ensure_ascii=False, indent=1) + ";", encoding="utf-8")
+    raise SystemExit(f"Quitado. Quedan {len(lista)} álbumes.")
 (web / "portadas").mkdir(exist_ok=True)
 (web / "espectros").mkdir(exist_ok=True)
 albums = []
@@ -60,6 +78,17 @@ for carpeta in sorted(args.musica.iterdir()):
     tag = slug(titulo)
     album = {"titulo": titulo, "anio": anio, "portada": "", "zip": "", "temas": []}
     imagenes = sorted(f for f in carpeta.iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    fondos = [f for f in imagenes if f.stem.lower().endswith("_fondo")]
+    imagenes = [f for f in imagenes if f not in fondos]
+    if fondos:
+        destino = web / "portadas" / (tag + "_fondo" + fondos[0].suffix.lower())
+        shutil.copy(fondos[0], destino)
+        album["fondo"] = "portadas/" + destino.name
+    # fondos colocados directamente en la carpeta portadas
+    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+        if (web / "portadas" / (tag + "_fondo" + ext)).exists():
+            album["fondo"] = f"portadas/{tag}_fondo{ext}"
+            break
     if imagenes:
         destino = web / "portadas" / (tag + imagenes[0].suffix.lower())
         shutil.copy(imagenes[0], destino)
@@ -104,6 +133,15 @@ for carpeta in sorted(args.musica.iterdir()):
                 print("Ya subido:", titulo)
     albums.append(album)
 
+if args.solo:
+    if not albums:
+        raise SystemExit(f"No encuentro el álbum: {args.solo}")
+    anterior = web / "albums.js"
+    if anterior.exists():
+        previos = json.loads(anterior.read_text(encoding="utf-8")[len("window.ALBUMS="):-1])
+        nuevos_titulos = {a["titulo"] for a in albums}
+        albums += [a for a in previos if a["titulo"] not in nuevos_titulos
+                   and not (args.repo and any(t["url"].startswith("file:") for t in a["temas"]))]
 albums.sort(key=lambda a: a["anio"], reverse=True)
 (web / "albums.js").write_text("window.ALBUMS=" + json.dumps(albums, ensure_ascii=False, indent=1) + ";", encoding="utf-8")
 print(len(albums), "álbumes en albums.js")
