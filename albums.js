@@ -328,6 +328,80 @@ window.ALBUMS=[
   ]
  },
  {
+  "titulo": "Journey To The Unknown",
+  "anio": 2017,
+  "portada": "portadas/journey-to-the-unknown.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown.zip",
+  "temas": [
+   {
+    "titulo": "Lights Of Christmas",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-01-lights-of-christmas.mp3",
+    "esp": "journey-to-the-unknown-01-lights-of-christmas",
+    "dur": 353
+   },
+   {
+    "titulo": "Inside Of Me",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-02-inside-of-me.mp3",
+    "esp": "journey-to-the-unknown-02-inside-of-me",
+    "dur": 406
+   },
+   {
+    "titulo": "Blood On Wall",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-03-blood-on-wall.mp3",
+    "esp": "journey-to-the-unknown-03-blood-on-wall",
+    "dur": 377
+   },
+   {
+    "titulo": "Morning Lights",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-04-morning-lights.mp3",
+    "esp": "journey-to-the-unknown-04-morning-lights",
+    "dur": 300
+   },
+   {
+    "titulo": "My World Is Spinning",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-05-my-world-is-spinning.mp3",
+    "esp": "journey-to-the-unknown-05-my-world-is-spinning",
+    "dur": 300
+   },
+   {
+    "titulo": "Summer In Your Eyes",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-06-summer-in-your-eyes.mp3",
+    "esp": "journey-to-the-unknown-06-summer-in-your-eyes",
+    "dur": 284
+   },
+   {
+    "titulo": "Raise Crows And ...",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-07-raise-crows-and.mp3",
+    "esp": "journey-to-the-unknown-07-raise-crows-and",
+    "dur": 319
+   },
+   {
+    "titulo": "Tetraktys",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-08-tetraktys.mp3",
+    "esp": "journey-to-the-unknown-08-tetraktys",
+    "dur": 346
+   },
+   {
+    "titulo": "Nothing Is Real",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-09-nothing-is-real.mp3",
+    "esp": "journey-to-the-unknown-09-nothing-is-real",
+    "dur": 329
+   },
+   {
+    "titulo": "Kindred Spirit",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-10-kindred-spirit.mp3",
+    "esp": "journey-to-the-unknown-10-kindred-spirit",
+    "dur": 336
+   },
+   {
+    "titulo": "Partida Y Retorno",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/journey-to-the-unknown/journey-to-the-unknown-11-partida-y-retorno.mp3",
+    "esp": "journey-to-the-unknown-11-partida-y-retorno",
+    "dur": 366
+   }
+  ]
+ },
+ {
   "titulo": "Unheeded Warnings",
   "anio": 2011,
   "portada": "portadas/unheeded-warnings.jpg",
