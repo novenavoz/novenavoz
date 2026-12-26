@@ -325,7 +325,8 @@ window.ALBUMS=[
     "esp": "lunisolar-11-el-final-es-el-principio",
     "dur": 347
    }
-  ]
+  ],
+  "fondo": "portadas/lunisolar_fondo.jpeg"
  },
  {
   "titulo": "Introspection",
