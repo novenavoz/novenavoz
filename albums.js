@@ -1,5 +1,67 @@
 window.ALBUMS=[
  {
+  "titulo": "The Freedom Ride",
+  "anio": 2024,
+  "portada": "portadas/the-freedom-ride.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride.zip",
+  "temas": [
+   {
+    "titulo": "A New Beginning",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-01-a-new-beginning.mp3",
+    "esp": "the-freedom-ride-01-a-new-beginning",
+    "dur": 391
+   },
+   {
+    "titulo": "Pain",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-02-pain.mp3",
+    "esp": "the-freedom-ride-02-pain",
+    "dur": 368
+   },
+   {
+    "titulo": "Witch's Knot",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-03-witch-s-knot.mp3",
+    "esp": "the-freedom-ride-03-witch-s-knot",
+    "dur": 365
+   },
+   {
+    "titulo": "Show Me Your Heaven",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-04-show-me-your-heaven.mp3",
+    "esp": "the-freedom-ride-04-show-me-your-heaven",
+    "dur": 338
+   },
+   {
+    "titulo": "Apolo XV",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-05-apolo-xv.mp3",
+    "esp": "the-freedom-ride-05-apolo-xv",
+    "dur": 382
+   },
+   {
+    "titulo": "Alpha Centauri",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-06-alpha-centauri.mp3",
+    "esp": "the-freedom-ride-06-alpha-centauri",
+    "dur": 398
+   },
+   {
+    "titulo": "The Forgotten",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-07-the-forgotten.mp3",
+    "esp": "the-freedom-ride-07-the-forgotten",
+    "dur": 351
+   },
+   {
+    "titulo": "Peace Of Mind",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-08-peace-of-mind.mp3",
+    "esp": "the-freedom-ride-08-peace-of-mind",
+    "dur": 301
+   },
+   {
+    "titulo": "From Dawn to Dusk",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/the-freedom-ride/the-freedom-ride-09-from-dawn-to-dusk.mp3",
+    "esp": "the-freedom-ride-09-from-dawn-to-dusk",
+    "dur": 353
+   }
+  ]
+ },
+ {
   "titulo": "Neon",
   "anio": 2023,
   "portada": "portadas/neon.jpg",
