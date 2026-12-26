@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovenavoZ, música instrumental</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#151833;--panel:#20244a;--texto:#eef0fb;--suave:#a9aed3;--luz:#ffc45c}
+*{box-sizing:border-box}body{margin:0;background:var(--noche);color:var(--texto);font:16px/1.55 Figtree,system-ui,sans-serif;padding-bottom:150px}
+header,main{max-width:1100px;margin:auto;padding:24px}
+h1{font:800 clamp(3rem,11vw,7.5rem)/1 Syne,sans-serif;margin:32px 0 12px}h2{font-family:Syne,sans-serif;margin:0}
+header p{max-width:60ch;color:var(--suave)}a{color:var(--luz)}
+input{width:100%;max-width:360px;padding:12px;border:1px solid var(--suave);border-radius:6px;background:transparent;color:inherit;font:inherit}
+#albumes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 18px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+.portada{aspect-ratio:1;width:100%;object-fit:cover;background:var(--panel);display:grid;place-items:center;text-align:center;padding:0;font:700 1.2rem Syne,sans-serif}
+.album b{display:block;margin-top:8px}small{color:var(--suave)}
+dialog{width:min(920px,96vw);max-height:92vh;background:var(--panel);color:inherit;border:0;border-radius:16px;padding:24px;overflow:auto}
+dialog::backdrop{background:#080a1bdd;backdrop-filter:blur(6px)}
+.album .portada{border-radius:6px;transition:transform .25s,box-shadow .25s}
+.album:hover .portada,.album:focus-visible .portada{transform:translateY(-6px) scale(1.03);box-shadow:0 16px 30px #0008}
+.ficha{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;clear:both}
+.disco{position:relative;width:68%;aspect-ratio:1;margin-bottom:16px}
+.disco .portada{position:relative;z-index:1;border-radius:4px;box-shadow:8px 0 24px #000a}
+.vinilo{position:absolute;top:2%;left:2%;width:96%;aspect-ratio:1;border-radius:50%;transition:translate .8s cubic-bezier(.2,.8,.2,1);animation:giro 1.8s linear infinite paused;
+background:radial-gradient(circle,#151833 0 2%,transparent 2.5%),conic-gradient(transparent 0 40deg,#fff3 60deg,transparent 80deg 220deg,#fff2 240deg,transparent 260deg),repeating-radial-gradient(circle,#08080c 0 2px,#22222c 3px 4px)}
+.vinilo::after{content:"";position:absolute;inset:31%;border-radius:50%;background:var(--foto,var(--luz)) center/cover;border:3px solid var(--luz)}
+dialog.abierto .vinilo{translate:46% 0}.sonar .vinilo{animation-play-state:running}
+@keyframes giro{to{rotate:360deg}}
+.mandos{display:flex;gap:18px;align-items:center;justify-content:center;margin:8px 0}
+.mandos button{font-size:1.4rem}.mandos .play{background:var(--luz);color:var(--noche);border-radius:50%;width:56px;height:56px;text-align:center}
+.barra{width:100%;accent-color:var(--luz)}.tiempo{display:flex;justify-content:space-between;color:var(--suave);font-size:.85rem}
+ol{list-style:none;padding:0;margin:12px 0}li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff1a}li button{flex:1}li.sonando button{color:var(--luz);font-weight:600}
+#cerrar{float:right;margin-bottom:8px}
+@media(max-width:700px){.ficha{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0d0f24;border-top:2px solid var(--luz);padding:10px 16px;display:flex;gap:18px;align-items:center;justify-content:center}
+footer button{font-size:1.4rem}
+h2{margin:20px 0 8px;line-height:1.35;padding-bottom:2px}
+h1 span{display:inline-block;animation:sube .8s cubic-bezier(.2,1.6,.4,1) both,brillo 5s ease-in-out 1.5s infinite}
+@keyframes sube{from{opacity:0;translate:0 .6em;rotate:12deg}}
+@keyframes brillo{0%,16%,100%{color:var(--texto)}8%{color:var(--luz)}}
+.barra-top{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.vistas button{padding:10px 14px;border:1px solid #ffffff33}.vistas button[aria-pressed=true]{background:var(--luz);color:var(--noche)}
+.album .info{display:block;min-width:0}.album .extra{display:none}
+#albumes.tarjetas{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
+.tarjetas .album,.lista .album{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;background:var(--panel);border-radius:12px;padding:12px}
+.tarjetas .extra,.lista .extra{display:block}
+#albumes.lista{grid-template-columns:1fr;gap:8px}.lista .album{grid-template-columns:64px 1fr;padding:8px}
+.lista .info{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}.lista .info b{flex:1;margin:0}
+.espectro{display:block;width:100%;height:90px;margin-top:16px}
+.marca{display:flex;align-items:center;gap:clamp(12px,3vw,28px);margin-top:20px}.marca h1{margin:0;font-size:clamp(2.4rem,9vw,6.5rem)}
+.logo{width:clamp(64px,13vw,140px);animation:entra 1.2s cubic-bezier(.2,1.4,.4,1) both}@keyframes entra{from{rotate:-360deg;scale:0}}
+.escena{position:fixed;inset:0;z-index:20;background:#080a1bdd;perspective:1600px}
+.libro{position:absolute;transform-style:preserve-3d}
+.libro>div,.cara{position:absolute;inset:0}
+.hoja{background:var(--panel);overflow:hidden;border-radius:0 6px 6px 0}
+.hoja .vinilo{animation-play-state:running}
+.tapa{transform-origin:left;transform-style:preserve-3d}
+.cara{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 40px #000a}
+.cara .portada{width:100%;height:100%}
+.dentro{transform:rotateY(180deg);background:var(--panel);display:grid;place-content:center;text-align:center;padding:16px;border-radius:6px 0 0 6px}
+.marca h1{flex:1;min-width:0;max-width:740px;cursor:pointer;line-height:0}
+#titulo{width:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#titulo path{stroke:var(--texto);stroke-width:9;filter:drop-shadow(0 0 5px #ffc45c99)}
+#titulo path:last-of-type{stroke:var(--luz)}
+.rayo{stroke:#7df9ff;stroke-width:2;filter:drop-shadow(0 0 4px #7df9ff);opacity:0;pointer-events:none}
+.chispa{fill:#fff;filter:drop-shadow(0 0 8px #7df9ff) drop-shadow(0 0 14px #7df9ff);opacity:0}
+header>p:first-of-type{max-width:none;font-style:italic;font-size:1.1rem}
+</style></head><body>
+<header><div class="marca"><img src="logo.svg" alt="" class="logo"><h1 aria-label="NovenavoZ" title="Repetir animación"><svg id="titulo" viewBox="-12 -12 672 124" aria-hidden="true"><path transform="translate(0)" d="M0 100V0L50 100V0"/><path transform="translate(68)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(144)" d="M0 40L28 100L56 40"/><path transform="translate(214)" d="M0 70H60A30 30 0 1 0 52 90"/><path transform="translate(292)" d="M0 100V40M0 65C0 32 52 32 52 65V100"/><path transform="translate(362)" d="M60 70A30 30 0 1 0 0 70A30 30 0 1 0 60 70M60 40V100"/><path transform="translate(438)" d="M0 40L28 100L56 40"/><path transform="translate(508)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(588)" d="M0 0H60L0 100H60"/><line class="rayo"/><circle class="chispa" r="7"/></svg></h1></div>
+<p>Este blog está dedicado a una de mis grandes aficiones, la música. Temas instrumentales creados con ordenador, instrumentos virtuales y guitarras eléctricas y acústicas.</p>
+<p><a href="https://novenavoz.blogspot.com/p/contactar.html">Contactar</a> &nbsp; <a href="https://novenavoz.blogspot.com/p/videos.html">Vídeos</a></p>
+<div class="barra-top"><input id="buscar" type="search" placeholder="Buscar álbum o canción" aria-label="Buscar álbum o canción"><div class="vistas" role="group" aria-label="Vista"><button data-v="covers">Carátulas</button> <button data-v="tarjetas">Tarjetas</button> <button data-v="lista">Lista</button></div></div></header>
+<main><div id="albumes"></div></main>
+<dialog id="ficha"></dialog>
+<footer><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button><div id="ahora">Elige un álbum</div></footer>
+<audio id="audio"></audio>
+<script src="albums.js"></script>
+<script>
+const $=s=>document.querySelector(s), A=window.ALBUMS||[], au=$('#audio'), dlg=$('#ficha');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tapa=a=>a.portada?`<img class="portada" src="${esc(a.portada)}" alt="" loading="lazy">`:`<div class="portada">${esc(a.titulo)}</div>`;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const minutos=a=>{const s=a.temas.reduce((n,t)=>n+(t.dur||0),0);return s?Math.round(s/60)+' min':''};
+let cola=null,i=0,abierto=null;
+function rejilla(){const q=$('#buscar').value.toLowerCase();
+ $('#albumes').innerHTML=A.map((a,n)=>[a,n]).filter(([a])=>(a.titulo+a.temas.map(t=>t.titulo).join()).toLowerCase().includes(q))
+ .map(([a,n])=>`<button class="album" data-a="${n}">${tapa(a)}<span class="info"><b>${esc(a.titulo)}</b><small>${a.anio}, ${a.temas.length} temas</small><small class="extra">${minutos(a)}</small></span></button>`).join('')||'<p>No hay resultados.</p>';}
+function abrir(n,origen){const a=abierto=A[n], total=a.temas.reduce((s,t)=>s+(t.dur||0),0);
+ dlg.innerHTML=`<button id="cerrar">Cerrar ✕</button><div class="ficha"><div>
+ <div class="disco"><div class="vinilo"></div>${tapa(a)}</div>
+ <h2>${esc(a.titulo)}</h2><small>Año ${a.anio}<br>${a.temas.length} pistas${total?'<br>Duración: '+Math.round(total/60)+' min':''}<br>Música instrumental</small>
+ <input class="barra" type="range" min="0" max="1000" value="0" aria-label="Posición">
+ <div class="tiempo"><span id="t0">0:00</span><span id="t1">0:00</span></div>
+ <div class="mandos"><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="play ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button></div>
+ ${a.zip?`<a href="${esc(a.zip)}" download>Descargar álbum (ZIP)</a>`:''}</div>
+ <ol>${a.temas.map((t,k)=>`<li><button data-t="${k}">${k+1}. ${esc(t.titulo)}</button><small>${t.dur?mmss(t.dur):''}</small><a href="${esc(t.url)}" download aria-label="Descargar ${esc(t.titulo)}">⬇</a></li>`).join('')}</ol></div><canvas class="espectro" width="960" height="90" aria-hidden="true"></canvas>`;
+ if(a.portada)dlg.querySelector('.vinilo').style.setProperty('--foto',`url("${a.portada}")`);
+ dlg.showModal();estado();avance();cancelAnimationFrame(anim);pintar();
+ const o=origen.getBoundingClientRect(), d=dlg.getBoundingClientRect();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)dlg.animate([{transform:`translate(${o.x+o.width/2-d.x-d.width/2}px,${o.y+o.height/2-d.y-d.height/2}px) scale(.2)`,opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
+ setTimeout(()=>dlg.classList.add('abierto'),250);}
+window.ESP={};let anim=0;const niveles=new Array(24).fill(0),datos={};
+function cargar(k){if(!k||k in datos)return;datos[k]=null;const s=document.createElement('script');s.src='espectros/'+k+'.js';
+ s.onload=()=>datos[k]=Uint8Array.from(atob(ESP[k]),c=>c.charCodeAt(0));document.head.append(s);}
+function pintar(){if(!dlg.open)return;anim=requestAnimationFrame(pintar);const c=dlg.querySelector('.espectro');if(!c)return;
+ const g=c.getContext('2d'),d=cola===abierto&&!au.paused&&datos[cola.temas[i].esp];
+ g.clearRect(0,0,960,90);g.fillStyle='#ffc45c';
+ for(let b=0;b<24;b++){let meta=0;if(d){const f=Math.max(0,Math.min(au.currentTime*10,d.length/24-1)),k=f|0,x=d[k*24+b],y=d[(k+1)*24+b]??x;meta=x+(y-x)*(f-k);}
+  niveles[b]+=(meta-niveles[b])*.3;const alto=2+niveles[b]/255*88;g.fillRect(b*40+3,90-alto,34,alto);}}
+function libro(n,origen){const a=A[n];
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return abrir(n,origen);
+ const o=origen.querySelector('.portada').getBoundingClientRect(), S=Math.min(380,innerWidth*.46,innerHeight*.7), x=(innerWidth-S)/2, y=(innerHeight-S)/2;
+ const e=document.createElement('div');e.className='escena';
+ e.innerHTML=`<div class="libro" style="left:${x}px;top:${y}px;width:${S}px;height:${S}px"><div class="hoja"><div class="vinilo"></div></div>
+ <div class="tapa"><div class="cara">${tapa(a).replace(' loading="lazy"','')}</div><div class="cara dentro"><h2>${esc(a.titulo)}</h2><small>${a.anio} · ${a.temas.length} pistas · ${minutos(a)}</small></div></div></div>`;
+ document.body.append(e);const l=e.firstElementChild, suave='cubic-bezier(.45,0,.2,1)';
+ if(a.portada)l.querySelector('.vinilo').style.setProperty('--foto',`url("${a.portada}")`);
+ l.animate([{transformOrigin:'0 0',transform:`translate(${o.x-x}px,${o.y-y}px) scale(${o.width/S})`},{transformOrigin:'0 0',transform:'none'}],{duration:450,easing:suave});
+ l.animate([{translate:'0'},{translate:S/2+'px'}],{duration:850,delay:450,easing:suave,fill:'forwards'});
+ l.querySelector('.tapa').animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:850,delay:450,easing:suave,fill:'forwards'});
+ setTimeout(()=>{abrir(n,l);e.remove();},1700);}
+function estado(){const suena=!au.paused;
+ document.querySelectorAll('.ico').forEach(b=>b.textContent=suena?'⏸':'▶');
+ dlg.classList.toggle('sonar',suena&&cola===abierto);
+ dlg.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('sonando',cola===abierto&&k===i));}
+function avance(){const bar=dlg.querySelector('.barra');if(!bar)return;const mio=cola===abierto&&au.duration;
+ bar.value=mio?au.currentTime/au.duration*1000:0;$('#t0').textContent=mmss(mio?au.currentTime:0);$('#t1').textContent=mmss(mio?au.duration:0);}
+function tocar(a,n){cola=a;i=n;const t=a.temas[n];cargar(t.esp);au.src=t.url;au.play();$('#ahora').textContent=t.titulo+' ('+a.titulo+')';estado();}
+const paso=d=>cola&&cola.temas[i+d]&&tocar(cola,i+d);
+function playPausa(){if(abierto&&dlg.open&&cola!==abierto)return tocar(abierto,0);if(cola)au.paused?au.play():au.pause();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a)libro(+b.dataset.a,b);
+ if(b.dataset.t)tocar(abierto,+b.dataset.t);
+ if(b.id==='cerrar')dlg.close();
+ const c=b.dataset.c;if(c==='play')playPausa();if(c==='ant')paso(-1);if(c==='sig')paso(1);});
+dlg.addEventListener('close',()=>dlg.classList.remove('abierto','sonar'));
+dlg.addEventListener('input',e=>{if(cola===abierto&&au.duration)au.currentTime=e.target.value/1000*au.duration;});
+au.onplay=au.onpause=estado;au.ontimeupdate=au.onloadedmetadata=avance;au.onended=()=>paso(1);
+function vista(v){$('#albumes').className=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('vista',v)}catch{}}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vista(b.dataset.v));
+let v0='covers';try{v0=localStorage.getItem('vista')||v0}catch{}
+$('#buscar').oninput=rejilla;rejilla();vista(v0);
+function laser(){const t=$('#titulo'),ps=[...t.querySelectorAll('path')],rayo=t.querySelector('.rayo'),chispa=t.querySelector('.chispa');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const L=ps.map(p=>p.getTotalLength()),total=L.reduce((a,b)=>a+b),xs=ps.map(p=>p.transform.baseVal[0].matrix.e),id=laser.id=(laser.id||0)+1;let ini;
+ ps.forEach((p,k)=>{p.style.strokeDasharray=L[k]+' '+(L[k]+20);p.style.strokeDashoffset=L[k]+10;});
+ requestAnimationFrame(function paso(ahora){if(id!==laser.id)return;ini??=ahora;let d=Math.min(1,(ahora-ini)/3500)*total,punta;
+  ps.forEach((p,k)=>{const h=Math.max(0,Math.min(d,L[k]));p.style.strokeDashoffset=h?L[k]-h:L[k]+10;
+   if(d>0&&d<=L[k]){const q=p.getPointAtLength(h);punta=[q.x+xs[k],q.y];}d-=L[k];});
+  rayo.style.opacity=chispa.style.opacity=punta?1:0;
+  if(punta){const[x,y]=punta;rayo.setAttribute('x1',324);rayo.setAttribute('y1',210);rayo.setAttribute('x2',x);rayo.setAttribute('y2',y);
+   chispa.setAttribute('cx',x);chispa.setAttribute('cy',y);chispa.setAttribute('r',5+Math.random()*4);}
+  if(ahora-ini<3500)requestAnimationFrame(paso);else{rayo.style.opacity=chispa.style.opacity=0;ps.forEach(p=>p.style.strokeDasharray='none');}});}
+$('#titulo').parentElement.onclick=laser;laser();
+</script></body></html>
