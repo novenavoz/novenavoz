@@ -60,5 +60,79 @@ window.ALBUMS=[
     "dur": 341
    }
   ]
+ },
+ {
+  "titulo": "Lunisolar",
+  "anio": 2020,
+  "portada": "portadas/lunisolar.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar.zip",
+  "temas": [
+   {
+    "titulo": "Temporal Paradox",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-01-temporal-paradox.mp3",
+    "esp": "lunisolar-01-temporal-paradox",
+    "dur": 333
+   },
+   {
+    "titulo": "Time Line Is Broken",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-02-time-line-is-broken.mp3",
+    "esp": "lunisolar-02-time-line-is-broken",
+    "dur": 320
+   },
+   {
+    "titulo": "Over And Over Again",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-03-over-and-over-again.mp3",
+    "esp": "lunisolar-03-over-and-over-again",
+    "dur": 319
+   },
+   {
+    "titulo": "Fire Into The Ice",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-04-fire-into-the-ice.mp3",
+    "esp": "lunisolar-04-fire-into-the-ice",
+    "dur": 331
+   },
+   {
+    "titulo": "Come Back To Me",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-05-come-back-to-me.mp3",
+    "esp": "lunisolar-05-come-back-to-me",
+    "dur": 338
+   },
+   {
+    "titulo": "I Need You",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-06-i-need-you.mp3",
+    "esp": "lunisolar-06-i-need-you",
+    "dur": 369
+   },
+   {
+    "titulo": "33 Años",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-07-33-anos.mp3",
+    "esp": "lunisolar-07-33-anos",
+    "dur": 317
+   },
+   {
+    "titulo": "Aurora Boreal",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-08-aurora-boreal.mp3",
+    "esp": "lunisolar-08-aurora-boreal",
+    "dur": 370
+   },
+   {
+    "titulo": "Lunisolar",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-09-lunisolar.mp3",
+    "esp": "lunisolar-09-lunisolar",
+    "dur": 324
+   },
+   {
+    "titulo": "El Origen",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-10-el-origen.mp3",
+    "esp": "lunisolar-10-el-origen",
+    "dur": 362
+   },
+   {
+    "titulo": "El Final Es El Principio",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/lunisolar/lunisolar-11-el-final-es-el-principio.mp3",
+    "esp": "lunisolar-11-el-final-es-el-principio",
+    "dur": 347
+   }
+  ]
  }
 ];
