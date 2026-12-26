@@ -183,7 +183,8 @@ window.ALBUMS=[
     "esp": "neon-09-the-last-encore",
     "dur": 341
    }
-  ]
+  ],
+  "fondo": "portadas/neon_fondo.jpeg"
  },
  {
   "titulo": "No Fate",
