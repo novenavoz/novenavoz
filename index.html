@@ -99,6 +99,9 @@ try{lista.temas=JSON.parse(localStorage.getItem('milista'))||[]}catch{}
 function guardar(){try{localStorage.setItem('milista',JSON.stringify(lista.temas))}catch{}$('#cuenta').textContent=lista.temas.length;}
 function anadir(a,temas){for(const t of temas)if(!lista.temas.some(x=>x.url===t.url))lista.temas.push({...t,album:a.titulo,portada:a.portada});guardar();}
 function quitar(k){lista.temas.splice(k,1);if(cola===lista&&k<=i)i--;guardar();contenido(lista);estado();avance();}
+// Dirección de tu Worker de Cloudflare, sin barra final
+const PROXY='https://novenavoz-audio.novenavoz12.workers.dev';
+const sonido=u=>PROXY?u.replace(/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download/,PROXY):u;
 let cola=null,i=0,abierto=null;
 function rejilla(){const q=$('#buscar').value.toLowerCase();
  $('#albumes').innerHTML=A.map((a,n)=>[a,n]).filter(([a])=>(a.titulo+a.temas.map(t=>t.titulo).join()).toLowerCase().includes(q))
@@ -147,7 +150,7 @@ function estado(){const suena=!au.paused;
  dlg.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('sonando',cola===abierto&&k===i));}
 function avance(){const bar=dlg.querySelector('.barra');if(!bar)return;const mio=cola===abierto&&au.duration;
  bar.value=mio?au.currentTime/au.duration*1000:0;$('#t0').textContent=mmss(mio?au.currentTime:0);$('#t1').textContent=mmss(mio?au.duration:0);}
-function tocar(a,n){if(a!==cola){historial=[];vistos.clear();}cola=a;i=n;const t=a.temas[n];if(!t)return;vistos.add(t.url);cargar(t.esp);au.src=t.url;au.play();const disco=t.album||a.titulo, anio=a.anio||(A.find(x=>x.titulo===disco)||{}).anio||'';$('#ahora').innerHTML=`<b>${esc(t.titulo)}</b><small>${esc(disco)}</small><small>${anio}</small>`;const f=t.portada||a.portada;$('#mini').hidden=!f;if(f)$('#mini').src=f;estado();}
+function tocar(a,n){if(a!==cola){historial=[];vistos.clear();}cola=a;i=n;const t=a.temas[n];if(!t)return;vistos.add(t.url);cargar(t.esp);au.src=sonido(t.url);au.play();const disco=t.album||a.titulo, anio=a.anio||(A.find(x=>x.titulo===disco)||{}).anio||'';$('#ahora').innerHTML=`<b>${esc(t.titulo)}</b><small>${esc(disco)}</small><small>${anio}</small>`;const f=t.portada||a.portada;$('#mini').hidden=!f;if(f)$('#mini').src=f;estado();}
 let azar=false,historial=[];const vistos=new Set();
 function paso(d){if(!cola)return;
  if(!azar){if(cola.temas[i+d])tocar(cola,i+d);return;}
