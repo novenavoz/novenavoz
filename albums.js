@@ -17,7 +17,8 @@ window.ALBUMS=[
     "esp": "cosmic-kinetics-02-when-the-walls-come-down",
     "dur": 355
    }
-  ]
+  ],
+  "fondo": "portadas/cosmic-kinetics_fondo.jpeg"
  },
  {
   "titulo": "Fragments Of Feelings",
