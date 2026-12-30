@@ -644,6 +644,74 @@ window.ALBUMS=[
   ]
  },
  {
+  "titulo": "U-235",
+  "anio": 2013,
+  "portada": "portadas/u-235.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235.zip",
+  "temas": [
+   {
+    "titulo": "1935",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-01-1935.mp3",
+    "esp": "u-235-01-1935",
+    "dur": 376
+   },
+   {
+    "titulo": "Contrition",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-02-contrition.mp3",
+    "esp": "u-235-02-contrition",
+    "dur": 364
+   },
+   {
+    "titulo": "55 Seconds",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-03-55-seconds.mp3",
+    "esp": "u-235-03-55-seconds",
+    "dur": 346
+   },
+   {
+    "titulo": "Hiroshima",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-04-hiroshima.mp3",
+    "esp": "u-235-04-hiroshima",
+    "dur": 408
+   },
+   {
+    "titulo": "Victims",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-05-victims.mp3",
+    "esp": "u-235-05-victims",
+    "dur": 428
+   },
+   {
+    "titulo": "Heroes",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-06-heroes.mp3",
+    "esp": "u-235-06-heroes",
+    "dur": 428
+   },
+   {
+    "titulo": "Energy",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-07-energy.mp3",
+    "esp": "u-235-07-energy",
+    "dur": 462
+   },
+   {
+    "titulo": "Nuclear Risk",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-08-nuclear-risk.mp3",
+    "esp": "u-235-08-nuclear-risk",
+    "dur": 320
+   },
+   {
+    "titulo": "The Only Fissile",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-09-the-only-fissile.mp3",
+    "esp": "u-235-09-the-only-fissile",
+    "dur": 346
+   },
+   {
+    "titulo": "Forgive Us",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/u-235/u-235-10-forgive-us.mp3",
+    "esp": "u-235-10-forgive-us",
+    "dur": 442
+   }
+  ]
+ },
+ {
   "titulo": "9 Worlds",
   "anio": 2012,
   "portada": "portadas/9-worlds.jpg",
