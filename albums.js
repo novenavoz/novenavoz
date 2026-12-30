@@ -564,6 +564,80 @@ window.ALBUMS=[
   "fondo": "portadas/a-drop-in-the-rain_fondo.jpeg"
  },
  {
+  "titulo": "9 Worlds",
+  "anio": 2012,
+  "portada": "portadas/9-worlds.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds.zip",
+  "temas": [
+   {
+    "titulo": "Asgard",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-01-asgard.mp3",
+    "esp": "9-worlds-01-asgard",
+    "dur": 476
+   },
+   {
+    "titulo": "Vanaheim",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-02-vanaheim.mp3",
+    "esp": "9-worlds-02-vanaheim",
+    "dur": 362
+   },
+   {
+    "titulo": "Tree Of Life",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-03-tree-of-life.mp3",
+    "esp": "9-worlds-03-tree-of-life",
+    "dur": 340
+   },
+   {
+    "titulo": "Loki's Trickery",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-04-loki-s-trickery.mp3",
+    "esp": "9-worlds-04-loki-s-trickery",
+    "dur": 434
+   },
+   {
+    "titulo": "Midgard Light Side",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-05-midgard-light-side.mp3",
+    "esp": "9-worlds-05-midgard-light-side",
+    "dur": 378
+   },
+   {
+    "titulo": "Midgard Dark Side",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-06-midgard-dark-side.mp3",
+    "esp": "9-worlds-06-midgard-dark-side",
+    "dur": 332
+   },
+   {
+    "titulo": "Mythical Dream Part I",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-07-mythical-dream-part-i.mp3",
+    "esp": "9-worlds-07-mythical-dream-part-i",
+    "dur": 300
+   },
+   {
+    "titulo": "Mythical Dream Part II",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-08-mythical-dream-part-ii.mp3",
+    "esp": "9-worlds-08-mythical-dream-part-ii",
+    "dur": 308
+   },
+   {
+    "titulo": "Dreaming While You Live",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-09-dreaming-while-you-live.mp3",
+    "esp": "9-worlds-09-dreaming-while-you-live",
+    "dur": 398
+   },
+   {
+    "titulo": "Ragnarök",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-10-ragnarok.mp3",
+    "esp": "9-worlds-10-ragnarok",
+    "dur": 358
+   },
+   {
+    "titulo": "Epilogue",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/9-worlds/9-worlds-11-epilogue.mp3",
+    "esp": "9-worlds-11-epilogue",
+    "dur": 424
+   }
+  ]
+ },
+ {
   "titulo": "Unheeded Warnings",
   "anio": 2011,
   "portada": "portadas/unheeded-warnings.jpg",
