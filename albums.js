@@ -789,7 +789,8 @@ window.ALBUMS=[
     "esp": "u-235-10-forgive-us",
     "dur": 442
    }
-  ]
+  ],
+  "fondo": "portadas/u-235_fondo.jpeg"
  },
  {
   "titulo": "Forever",
