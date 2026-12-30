@@ -564,6 +564,86 @@ window.ALBUMS=[
   "fondo": "portadas/a-drop-in-the-rain_fondo.jpeg"
  },
  {
+  "titulo": "Atmospheres",
+  "anio": 2014,
+  "portada": "portadas/atmospheres.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres.zip",
+  "temas": [
+   {
+    "titulo": "The Stonehenge Legacy",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-01-the-stonehenge-legacy.mp3",
+    "esp": "atmospheres-01-the-stonehenge-legacy",
+    "dur": 456
+   },
+   {
+    "titulo": "Memento Mori",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-02-memento-mori.mp3",
+    "esp": "atmospheres-02-memento-mori",
+    "dur": 312
+   },
+   {
+    "titulo": "Dime Quién Soy",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-03-dime-quien-soy.mp3",
+    "esp": "atmospheres-03-dime-quien-soy",
+    "dur": 366
+   },
+   {
+    "titulo": "Las Legiones Malditas",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-04-las-legiones-malditas.mp3",
+    "esp": "atmospheres-04-las-legiones-malditas",
+    "dur": 327
+   },
+   {
+    "titulo": "Christmas Again",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-05-christmas-again.mp3",
+    "esp": "atmospheres-05-christmas-again",
+    "dur": 392
+   },
+   {
+    "titulo": "Wake Up",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-06-wake-up.mp3",
+    "esp": "atmospheres-06-wake-up",
+    "dur": 384
+   },
+   {
+    "titulo": "Dracarys",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-07-dracarys.mp3",
+    "esp": "atmospheres-07-dracarys",
+    "dur": 443
+   },
+   {
+    "titulo": "Candle Light",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-08-candle-light.mp3",
+    "esp": "atmospheres-08-candle-light",
+    "dur": 328
+   },
+   {
+    "titulo": "Sleepless Night",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-09-sleepless-night.mp3",
+    "esp": "atmospheres-09-sleepless-night",
+    "dur": 342
+   },
+   {
+    "titulo": "Paseando Por Las Nubes",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-10-paseando-por-las-nubes.mp3",
+    "esp": "atmospheres-10-paseando-por-las-nubes",
+    "dur": 352
+   },
+   {
+    "titulo": "Zero Atmosphere",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-11-zero-atmosphere.mp3",
+    "esp": "atmospheres-11-zero-atmosphere",
+    "dur": 360
+   },
+   {
+    "titulo": "Silence Surrounding Me",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/atmospheres/atmospheres-12-silence-surrounding-me.mp3",
+    "esp": "atmospheres-12-silence-surrounding-me",
+    "dur": 318
+   }
+  ]
+ },
+ {
   "titulo": "9 Worlds",
   "anio": 2012,
   "portada": "portadas/9-worlds.jpg",
