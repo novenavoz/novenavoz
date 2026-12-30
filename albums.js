@@ -722,7 +722,8 @@ window.ALBUMS=[
     "esp": "atmospheres-12-silence-surrounding-me",
     "dur": 318
    }
-  ]
+  ],
+  "fondo": "portadas/atmospheres_fondo.jpeg"
  },
  {
   "titulo": "U-235",
