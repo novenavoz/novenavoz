@@ -857,7 +857,8 @@ window.ALBUMS=[
     "esp": "forever-10-forever",
     "dur": 346
    }
-  ]
+  ],
+  "fondo": "portadas/forever_fondo.jpeg"
  },
  {
   "titulo": "9 Worlds",
