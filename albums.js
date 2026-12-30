@@ -712,6 +712,74 @@ window.ALBUMS=[
   ]
  },
  {
+  "titulo": "Forever",
+  "anio": 2012,
+  "portada": "portadas/forever.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever.zip",
+  "temas": [
+   {
+    "titulo": "Moments In love",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-01-moments-in-love.mp3",
+    "esp": "forever-01-moments-in-love",
+    "dur": 326
+   },
+   {
+    "titulo": "A God's Anger",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-02-a-god-s-anger.mp3",
+    "esp": "forever-02-a-god-s-anger",
+    "dur": 420
+   },
+   {
+    "titulo": "Raise Your Hands",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-03-raise-your-hands.mp3",
+    "esp": "forever-03-raise-your-hands",
+    "dur": 366
+   },
+   {
+    "titulo": "El Gran Dragon",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-04-el-gran-dragon.mp3",
+    "esp": "forever-04-el-gran-dragon",
+    "dur": 468
+   },
+   {
+    "titulo": "Eternity",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-05-eternity.mp3",
+    "esp": "forever-05-eternity",
+    "dur": 332
+   },
+   {
+    "titulo": "It's Christmas",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-06-it-s-christmas.mp3",
+    "esp": "forever-06-it-s-christmas",
+    "dur": 354
+   },
+   {
+    "titulo": "Crash Dive",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-07-crash-dive.mp3",
+    "esp": "forever-07-crash-dive",
+    "dur": 308
+   },
+   {
+    "titulo": "Blind Eyes",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-08-blind-eyes.mp3",
+    "esp": "forever-08-blind-eyes",
+    "dur": 374
+   },
+   {
+    "titulo": "Heart In Flames",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-09-heart-in-flames.mp3",
+    "esp": "forever-09-heart-in-flames",
+    "dur": 416
+   },
+   {
+    "titulo": "Forever",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/forever/forever-10-forever.mp3",
+    "esp": "forever-10-forever",
+    "dur": 346
+   }
+  ]
+ },
+ {
   "titulo": "9 Worlds",
   "anio": 2012,
   "portada": "portadas/9-worlds.jpg",
