@@ -641,7 +641,8 @@ window.ALBUMS=[
     "esp": "other-side-12-this-life",
     "dur": 346
    }
-  ]
+  ],
+  "fondo": "portadas/other-side_fondo.jpeg"
  },
  {
   "titulo": "Atmospheres",
