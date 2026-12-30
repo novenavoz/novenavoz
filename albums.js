@@ -564,6 +564,86 @@ window.ALBUMS=[
   "fondo": "portadas/a-drop-in-the-rain_fondo.jpeg"
  },
  {
+  "titulo": "Other Side",
+  "anio": 2015,
+  "portada": "portadas/other-side.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side.zip",
+  "temas": [
+   {
+    "titulo": "Don't Be Afraid",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-01-don-t-be-afraid.mp3",
+    "esp": "other-side-01-don-t-be-afraid",
+    "dur": 376
+   },
+   {
+    "titulo": "Since You've Been Gone",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-02-since-you-ve-been-gone.mp3",
+    "esp": "other-side-02-since-you-ve-been-gone",
+    "dur": 336
+   },
+   {
+    "titulo": "Looking For A Way Out",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-03-looking-for-a-way-out.mp3",
+    "esp": "other-side-03-looking-for-a-way-out",
+    "dur": 324
+   },
+   {
+    "titulo": "Another Chance",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-04-another-chance.mp3",
+    "esp": "other-side-04-another-chance",
+    "dur": 313
+   },
+   {
+    "titulo": "Goodbye Friend",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-05-goodbye-friend.mp3",
+    "esp": "other-side-05-goodbye-friend",
+    "dur": 357
+   },
+   {
+    "titulo": "January Dreams",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-06-january-dreams.mp3",
+    "esp": "other-side-06-january-dreams",
+    "dur": 348
+   },
+   {
+    "titulo": "Am i Dead",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-07-am-i-dead.mp3",
+    "esp": "other-side-07-am-i-dead",
+    "dur": 408
+   },
+   {
+    "titulo": "Through My Veins",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-08-through-my-veins.mp3",
+    "esp": "other-side-08-through-my-veins",
+    "dur": 356
+   },
+   {
+    "titulo": "Free Spirit",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-09-free-spirit.mp3",
+    "esp": "other-side-09-free-spirit",
+    "dur": 412
+   },
+   {
+    "titulo": "Coming Back To Life",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-10-coming-back-to-life.mp3",
+    "esp": "other-side-10-coming-back-to-life",
+    "dur": 392
+   },
+   {
+    "titulo": "You & I",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-11-you-i.mp3",
+    "esp": "other-side-11-you-i",
+    "dur": 331
+   },
+   {
+    "titulo": "This Life",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/other-side/other-side-12-this-life.mp3",
+    "esp": "other-side-12-this-life",
+    "dur": 346
+   }
+  ]
+ },
+ {
   "titulo": "Atmospheres",
   "anio": 2014,
   "portada": "portadas/atmospheres.jpg",
