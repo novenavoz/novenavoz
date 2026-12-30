@@ -1,5 +1,25 @@
 window.ALBUMS=[
  {
+  "titulo": "Cosmic Kinetics",
+  "anio": 2026,
+  "portada": "portadas/cosmic-kinetics.jpg",
+  "zip": "https://github.com/novenavoz/novenavoz/releases/download/cosmic-kinetics/cosmic-kinetics.zip",
+  "temas": [
+   {
+    "titulo": "Ascension Theory",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/cosmic-kinetics/cosmic-kinetics-01-ascension-theory.mp3",
+    "esp": "cosmic-kinetics-01-ascension-theory",
+    "dur": 332
+   },
+   {
+    "titulo": "When The Walls Come Down",
+    "url": "https://github.com/novenavoz/novenavoz/releases/download/cosmic-kinetics/cosmic-kinetics-02-when-the-walls-come-down.mp3",
+    "esp": "cosmic-kinetics-02-when-the-walls-come-down",
+    "dur": 355
+   }
+  ]
+ },
+ {
   "titulo": "Fragments Of Feelings",
   "anio": 2026,
   "portada": "portadas/fragments-of-feelings.jpg",
