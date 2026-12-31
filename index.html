@@ -83,6 +83,8 @@ dialog{background-size:cover;background-position:center}
 @keyframes latido{50%{opacity:.25;scale:.7}}
 @media(max-width:600px){.destacado{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px}.destacado>span{gap:4px;overflow-wrap:anywhere}header,main{padding:16px}footer{gap:10px;padding:8px}}
 html,body{overflow-x:hidden}.destacado{box-sizing:border-box;max-width:100%}
+.pie-avance{display:flex;align-items:center;gap:10px;flex:1;max-width:460px;color:var(--suave);font-size:.85rem}#pie{flex:1;min-width:0;accent-color:var(--luz)}
+@media(max-width:800px){.pie-avance{display:none}}
 </style></head><body>
 <header><div class="marca"><img src="logo.svg" alt="" class="logo"><h1 aria-label="NovenavoZ" title="Repetir animación"><svg id="titulo" viewBox="-12 -12 672 124" aria-hidden="true"><path transform="translate(0)" d="M0 100V0L50 100V0"/><path transform="translate(68)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(144)" d="M0 40L28 100L56 40"/><path transform="translate(214)" d="M0 70H60A30 30 0 1 0 52 90"/><path transform="translate(292)" d="M0 100V40M0 65C0 32 52 32 52 65V100"/><path transform="translate(362)" d="M60 70A30 30 0 1 0 0 70A30 30 0 1 0 60 70M60 40V100"/><path transform="translate(438)" d="M0 40L28 100L56 40"/><path transform="translate(508)" d="M30 40A30 30 0 1 1 29.9 40"/><path transform="translate(588)" d="M0 0H60L0 100H60"/><line class="rayo"/><circle class="chispa" r="7"/></svg></h1></div>
 <div class="barra-top"><input id="buscar" type="search" placeholder="Buscar álbum o canción" aria-label="Buscar álbum o canción"><div class="vistas" role="group" aria-label="Vista"><button data-v="covers">Carátulas</button> <button data-v="tarjetas">Tarjetas</button> <button data-v="lista">Lista</button> <button data-mi>♫ Mi lista (<span id="cuenta">0</span>)</button></div></div></header>
@@ -93,7 +95,7 @@ html,body{overflow-x:hidden}.destacado{box-sizing:border-box;max-width:100%}
 <p class="credito">Música: «Título de la canción», de NovenavoZ (https://novenavoz.github.io/novenavoz/). Licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).</p>
 <p>Si modificas o recortas un tema, indícalo.</p></section></main>
 <dialog id="ficha"></dialog>
-<footer><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button><button data-c="azar" class="azar" aria-label="Aleatorio" aria-pressed="false">🔀</button><img id="mini" alt="" hidden><div id="ahora">Elige un álbum</div></footer>
+<footer><button data-c="ant" aria-label="Anterior">⏮</button><button data-c="play" class="ico" aria-label="Reproducir o pausar">▶</button><button data-c="sig" aria-label="Siguiente">⏭</button><button data-c="azar" class="azar" aria-label="Aleatorio" aria-pressed="false">🔀</button><img id="mini" alt="" hidden><div id="ahora">Elige un álbum</div><div class="pie-avance"><span id="p0">0:00</span><input id="pie" type="range" min="0" max="1000" value="0" aria-label="Posición de la canción"><span id="p1">0:00</span></div></footer>
 <audio id="audio"></audio>
 <script src="albums.js"></script>
 <script>
@@ -163,7 +165,8 @@ function estado(){const suena=!au.paused;
  document.querySelectorAll('.ico').forEach(b=>b.textContent=suena?'⏸':'▶');
  dlg.classList.toggle('sonar',suena&&cola===abierto);
  dlg.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('sonando',cola===abierto&&k===i));}
-function avance(){const bar=dlg.querySelector('.barra');if(!bar)return;const mio=cola===abierto&&au.duration;
+function avance(){const d=au.duration||0;$('#pie').value=d?au.currentTime/d*1000:0;$('#p0').textContent=mmss(au.currentTime||0);$('#p1').textContent=mmss(d);
+ const bar=dlg.querySelector('.barra');if(!bar)return;const mio=cola===abierto&&au.duration;
  bar.value=mio?au.currentTime/au.duration*1000:0;$('#t0').textContent=mmss(mio?au.currentTime:0);$('#t1').textContent=mmss(mio?au.duration:0);}
 function tocar(a,n){if(a!==cola){historial=[];vistos.clear();}cola=a;i=n;const t=a.temas[n];if(!t)return;vistos.add(t.url);cargar(t.esp);au.src=sonido(t.url);au.play();const disco=t.album||a.titulo, anio=a.anio||(A.find(x=>x.titulo===disco)||{}).anio||'';$('#ahora').innerHTML=`<b>${esc(t.titulo)}</b><small>${esc(disco)}</small><small>${anio}</small>`;const f=t.portada||a.portada;$('#mini').hidden=!f;if(f)$('#mini').src=f;estado();}
 let azar=false,historial=[];const vistos=new Set();
@@ -186,6 +189,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const c=b.dataset.c;if(c==='play')playPausa();if(c==='azar')mezclar();if(c==='ant')paso(-1);if(c==='sig')paso(1);});
 dlg.addEventListener('close',()=>dlg.classList.remove('abierto','sonar'));
 dlg.addEventListener('input',e=>{if(cola===abierto&&au.duration)au.currentTime=e.target.value/1000*au.duration;});
+$('#pie').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration;};
 au.onplay=au.onpause=estado;au.ontimeupdate=au.onloadedmetadata=avance;au.onended=()=>paso(1);
 // Por si algún navegador se queda al final del tema sin avisar
 let parado=0,antes=0;
